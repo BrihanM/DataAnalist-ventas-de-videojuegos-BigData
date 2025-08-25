@@ -51,7 +51,7 @@ def main():
         StructField("Date", DateType(), True),
         StructField("Product", StringType(), True),
         StructField("Price", DoubleType(), True),
-        StructField("Quantity", IntegerType(), True),
+        StructField("Quantity", DoubleType(), True),
         StructField("Purchase_Type", StringType(), True),
         StructField('Payment_Method', StringType(), True),
         StructField('Manager', StringType(), True),
@@ -59,14 +59,14 @@ def main():
     ])
 
     # 📥 Leer el archivo CSV con encabezados y esquema definido
-    df = spark.read.csv(csv_path, header=True, schema=schema)
+    df = spark.read.csv(csv_path, header=True, schema=schema, dateFormat="dd-MM-yyyy")
 
     # 📌 Mostrar el esquema de columnas y los primeros registros
     print("\n=== Esquema del DataFrame ===")
     df.printSchema()
 
     print("\n=== Muestra inicial de los datos ===")
-    df.show(10, truncate=False)
+    df.show(20, truncate=False)
 
     # 🧹 Limpiar datos: quitar filas con nulos en columnas clave
     columnas_clave = ["Product", "Price", "Quantity", "Purchase_Type", "Payment_Method", "Manager", "City"]
