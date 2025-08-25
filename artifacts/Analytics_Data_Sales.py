@@ -71,3 +71,15 @@ def main():
     # 🧹 Limpiar datos: quitar filas con nulos en columnas clave
     columnas_clave = ["Product", "Price", "Quantity", "Purchase_Type", "Payment_Method", "Manager", "City"]
     df_clean = df.dropna(subset=columnas_clave)
+
+
+
+
+    # 🛑 Cerrar sesión Spark
+    spark.stop()
+    print("\n✅ SparkSession finalizada.")
+
+
+# ▶️ Ejecutar el programa principal
+if __name__ == "__main__":
+    main()
