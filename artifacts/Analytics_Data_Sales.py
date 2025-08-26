@@ -33,8 +33,8 @@ def main():
     spark.sparkContext.setLogLevel("WARN")  # Reducir la cantidad de mensajes en consola
 
     # 📁 Detectar qué archivo CSV usar: ventas_big.csv o ventas.csv
-    big_csv = "Big_Sales_Data_Analysis.csv"
-    small_csv = "Small_Sales_Data_Analysis.csv"
+    big_csv = "Big_VideoGames_Data_Analysis.csv"
+    small_csv = "Small_VideoGames_Data_Analysis.csv"
 
     if os.path.exists(big_csv):
         csv_path = big_csv
@@ -43,23 +43,25 @@ def main():
         csv_path = small_csv
         print(f"Usando dataset pequeño: {csv_path}")
     else:
-        raise FileNotFoundError("❌ No se encontró 'Big_Sales_Data_Analysis.csv' ni 'Small_Sales_Data_Analysis.csv'")
+        raise FileNotFoundError("❌ No se encontró 'Big_VideoGames_Data_Analysis.csv' ni 'Small_VideoGames_Data_Analysis.csv'")
 
     # 🧾 Definir el esquema manualmente para mayor velocidad y seguridad
     schema = StructType([
-        StructField("Order_ID", StringType(), True),
-        StructField("Date", DateType(), True),
-        StructField("Product", StringType(), True),
-        StructField("Price", DoubleType(), True),
-        StructField("Quantity", DoubleType(), True),
-        StructField("Purchase_Type", StringType(), True),
-        StructField('Payment_Method', StringType(), True),
-        StructField('Manager', StringType(), True),
-        StructField('City', StringType(), True)
+        StructField("Rank", IntegerType(), True),
+        StructField("Name", StringType(), True),
+        StructField("Platform", StringType(), True),
+        StructField("Year", IntegerType(), True),
+        StructField("Genre", StringType(), True),
+        StructField("Publisher", StringType(), True),
+        StructField('NA_Sales', DoubleType(), True),
+        StructField('EU_Sales', DoubleType(), True),
+        StructField('JP_Sales', DoubleType(), True),
+        StructField('Other_Sales', DoubleType(), True),
+        StructField('Global_Sales', DoubleType(), True)
     ])
 
     # 📥 Leer el archivo CSV con encabezados y esquema definido
-    df = spark.read.csv(csv_path, header=True, schema=schema, dateFormat="dd-MM-yyyy")
+    df = spark.read.csv(csv_path, header=True, schema=schema)
 
     # 📌 Mostrar el esquema de columnas y los primeros registros
     print("\n=== Esquema del DataFrame ===")
@@ -69,7 +71,7 @@ def main():
     df.show(20, truncate=False)
 
     # 🧹 Limpiar datos: quitar filas con nulos en columnas clave
-    columnas_clave = ["Product", "Price", "Quantity", "Purchase_Type", "Payment_Method", "Manager", "City"]
+    columnas_clave = ["Rank", "Name", "Platform", "Year", "Genre", "Publisher", "NA_Sales", "EU_Sales", "JP_Sales", "Other_Sales", "Global_Sales"]
     df_clean = df.dropna(subset=columnas_clave)
 
 
