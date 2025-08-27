@@ -32,7 +32,7 @@ def main():
     )
     spark.sparkContext.setLogLevel("WARN")  # Reducir la cantidad de mensajes en consola
 
-    # 📁 Detectar qué archivo CSV usar: ventas_big.csv o ventas.csv
+    # 📁 Detectar qué archivo CSV usar: Big_VideoGames_Data_Analysis.csv o Small_VideoGames_Data_Analysis.csv
     big_csv = "Big_VideoGames_Data_Analysis.csv"
     small_csv = "Small_VideoGames_Data_Analysis.csv"
 
@@ -47,17 +47,20 @@ def main():
 
     # 🧾 Definir el esquema manualmente para mayor velocidad y seguridad
     schema = StructType([
-        StructField("Rank", IntegerType(), True),
-        StructField("Name", StringType(), True),
-        StructField("Platform", StringType(), True),
-        StructField("Year", IntegerType(), True),
-        StructField("Genre", StringType(), True),
-        StructField("Publisher", StringType(), True),
-        StructField('NA_Sales', DoubleType(), True),
-        StructField('EU_Sales', DoubleType(), True),
-        StructField('JP_Sales', DoubleType(), True),
-        StructField('Other_Sales', DoubleType(), True),
-        StructField('Global_Sales', DoubleType(), True)
+        StructField("img", StringType(), True),
+        StructField("title", StringType(), True),
+        StructField("console", StringType(), True),
+        StructField("genre", StringType(), True),
+        StructField("publisher", StringType(), True),
+        StructField("developer", StringType(), True),
+        StructField('critic_score', DoubleType(), True),
+        StructField('total_sales', DoubleType(), True),
+        StructField('na_sales', DoubleType(), True),
+        StructField('jp_sales', DoubleType(), True),
+        StructField('pal_sales', DoubleType(), True),
+        StructField('other_sales', DoubleType(), True),
+        StructField('release_date', DateType(), True),
+        StructField('last_update', DateType(), True)
     ])
 
     # 📥 Leer el archivo CSV con encabezados y esquema definido
@@ -71,8 +74,12 @@ def main():
     df.show(20, truncate=False)
 
     # 🧹 Limpiar datos: quitar filas con nulos en columnas clave
-    columnas_clave = ["Rank", "Name", "Platform", "Year", "Genre", "Publisher", "NA_Sales", "EU_Sales", "JP_Sales", "Other_Sales", "Global_Sales"]
+    columnas_clave = ["img", "title", "console", "genre", "publisher", "developer", "critic_score", "total_sales",
+                      "na_sales", "jp_sales", "pal_sales","other_sales","release_date","last_update"]
     df_clean = df.dropna(subset=columnas_clave)
+
+    print("\n=== Muestra inicial de los datos con la limpieza ===")
+    df.show(20, truncate=False)
 
 
 
