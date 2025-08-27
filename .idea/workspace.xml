@@ -8,8 +8,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/dictionaries/project.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dictionaries/project.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/artifacts/Analytics_Data_Sales.py" beforeDir="false" afterPath="$PROJECT_DIR$/artifacts/Analytics_Data_Sales.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/artifacts/Big_Sales_Data_Analysis.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/artifacts/Big_VideoGames_Data_Analysis.csv" beforeDir="false" afterPath="$PROJECT_DIR$/artifacts/Big_VideoGames_Data_Analysis.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +44,35 @@
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RunManager">
+    <configuration name="Analytics_Data_Sales" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="BigData_Sales_Analytics" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/artifacts" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/artifacts/Analytics_Data_Sales.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.Analytics_Data_Sales" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -117,7 +144,15 @@
       <option name="project" value="LOCAL" />
       <updated>1756182626671</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Cambio definitivo de Data_Set y cambio de parametros ajustados al data_set">
+      <option name="closed" value="true" />
+      <created>1756272981699</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1756272981699</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -128,6 +163,7 @@
     <MESSAGE value="Correción de errores en el código y el data_set" />
     <MESSAGE value="Importar de nuevo data_set" />
     <MESSAGE value="Cambios en el código para adaptarlo al nuevo data_set" />
-    <option name="LAST_COMMIT_MESSAGE" value="Cambios en el código para adaptarlo al nuevo data_set" />
+    <MESSAGE value="Cambio definitivo de Data_Set y cambio de parametros ajustados al data_set" />
+    <option name="LAST_COMMIT_MESSAGE" value="Cambio definitivo de Data_Set y cambio de parametros ajustados al data_set" />
   </component>
 </project>
